@@ -741,27 +741,41 @@ singleImageInput.addEventListener("change", event => {
 });
 
 const themeToggle = document.getElementById("theme-toggle");
+const themeToggleHome = document.getElementById("theme-toggle-home");
 
-// carica tema salvato
-function loadTheme() {
-  const saved = localStorage.getItem("theme");
+function updateThemeButtons(isDark) {
+  const icon = isDark ? "☀️" : "🌙";
 
-  if (saved === "dark") {
-    document.body.classList.add("dark");
-    themeToggle.textContent = "☀️";
+  if (themeToggle) {
+    themeToggle.textContent = icon;
+  }
+
+  if (themeToggleHome) {
+    themeToggleHome.textContent = icon;
   }
 }
 
-// toggle
+function loadTheme() {
+  const saved = localStorage.getItem("theme");
+  const isDark = saved === "dark";
+
+  document.body.classList.toggle("dark", isDark);
+  updateThemeButtons(isDark);
+}
+
 function toggleTheme() {
   const isDark = document.body.classList.toggle("dark");
 
   localStorage.setItem("theme", isDark ? "dark" : "light");
-  themeToggle.textContent = isDark ? "☀️" : "🌙";
+  updateThemeButtons(isDark);
 }
 
 if (themeToggle) {
   themeToggle.addEventListener("click", toggleTheme);
+}
+
+if (themeToggleHome) {
+  themeToggleHome.addEventListener("click", toggleTheme);
 }
 
 
