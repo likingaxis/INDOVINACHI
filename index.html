@@ -13,7 +13,12 @@
 
   <!-- HOME -->
   <section id="home-screen">
+    <button id="theme-toggle-home" class="theme-toggle home-theme-toggle" aria-label="Cambia tema">
+      🌙
+    </button>
+
     <h1>Indovina Chi</h1>
+
     <button id="create-board-btn">Crea nuovo tabellone</button>
   </section>
 
@@ -23,12 +28,16 @@
     <!-- TOP BAR -->
     <div class="topbar">
       <div class="topbar-text">
-        <p class="topbar-eyebrow">Guess Who Board</p>
-        <h2>Tabellone</h2>
+        <p class="topbar-eyebrow">INDOVINA CHI</p>
+        <h2>Tabellone di gioco </h2>
       </div>
 
       <div class="topbar-actions">
         <div class="mode-pill" id="mode-pill">Gioco</div>
+
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambia tema">
+          🌙
+        </button>
 
         <div class="menu-wrapper">
           <button id="menu-btn" aria-label="Apri menu">⋯</button>
@@ -59,7 +68,6 @@
     <input type="file" id="image-input" multiple hidden>
     <input type="file" id="single-image-input" accept="image/*" hidden>
     <input type="file" id="zip-import-input" accept=".zip" hidden>
-
   </section>
 
   <script src="script.js"></script>

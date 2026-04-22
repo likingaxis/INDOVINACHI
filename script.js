@@ -740,7 +740,33 @@ singleImageInput.addEventListener("change", event => {
   singleImageInput.value = "";
 });
 
+const themeToggle = document.getElementById("theme-toggle");
+
+// carica tema salvato
+function loadTheme() {
+  const saved = localStorage.getItem("theme");
+
+  if (saved === "dark") {
+    document.body.classList.add("dark");
+    themeToggle.textContent = "☀️";
+  }
+}
+
+// toggle
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark");
+
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+  themeToggle.textContent = isDark ? "☀️" : "🌙";
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", toggleTheme);
+}
+
+
 // Stato iniziale
 closeMenu();
 syncEditorActions();
 renderBoard();
+loadTheme();
