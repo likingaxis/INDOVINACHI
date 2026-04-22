@@ -28,11 +28,13 @@
     <!-- TOP BAR -->
     <div class="topbar">
       <div class="topbar-text">
-        <p class="topbar-eyebrow">INDOVINA CHI</p>
-        <h2>Tabellone di gioco </h2>
+        <p class="topbar-eyebrow">Tabellone</p>
+        <h2>Tabellone</h2>
       </div>
 
       <div class="topbar-actions">
+        <button id="help-btn" class="help-btn" aria-label="Apri guida">Come si gioca</button>
+
         <div class="mode-pill" id="mode-pill">Gioco</div>
 
         <button id="theme-toggle" class="theme-toggle" aria-label="Cambia tema">
@@ -69,6 +71,65 @@
     <input type="file" id="single-image-input" accept="image/*" hidden>
     <input type="file" id="zip-import-input" accept=".zip" hidden>
   </section>
+
+  <!-- HELP MODAL -->
+  <div id="help-modal" class="help-modal" aria-hidden="true">
+    <div class="help-backdrop" id="help-backdrop"></div>
+
+    <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+  <div class="help-card">
+    <button id="help-close-btn" class="help-close-btn" aria-label="Chiudi guida">✕</button>
+
+    <p class="help-eyebrow">Guida rapida</p>
+    <h3 id="help-modal-title">Come si gioca</h3>
+
+        <div class="help-section">
+          <h4>Come si gioca</h4>
+          <p>
+            In modalità <strong>Gioco</strong>, tocca una card completa per escluderla.
+            La card verrà girata con l’animazione di flip. Puoi usare il pulsante
+            <strong>↺</strong> per resettare tutte le esclusioni.
+          </p>
+        </div>
+
+        <div class="help-section">
+          <h4>Come configurare</h4>
+          <p>
+            Tocca la <strong>matita ✏️</strong> per entrare in modalità modifica.
+            In editor puoi aggiungere card, cambiare immagine, modificare il nome
+            e rimuovere una card con la <strong>❌</strong>.
+          </p>
+        </div>
+
+        <div class="help-section">
+          <h4>Batch images</h4>
+          <p>
+            <strong>Batch images</strong> importa più immagini insieme.
+            Ogni immagine crea automaticamente una card e il nome viene ricavato
+            dal nome del file.
+          </p>
+        </div>
+
+        <div class="help-section">
+          <h4>Importa ZIP</h4>
+          <p>
+            <strong>Importa ZIP</strong> carica un tabellone salvato in precedenza.
+            Lo ZIP contiene il file di configurazione e la cartella delle immagini,
+            così il tabellone viene ricostruito automaticamente.
+          </p>
+        </div>
+
+        <div class="help-section">
+          <h4>Esporta ZIP</h4>
+          <p>
+            <strong>Esporta ZIP</strong> salva il tabellone attuale in un unico file,
+            includendo configurazione e immagini. È utile per condividere il gioco
+            o conservarne una copia completa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

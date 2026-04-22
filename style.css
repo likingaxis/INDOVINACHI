@@ -180,7 +180,7 @@ button:disabled {
 .home-theme-toggle {
   position: fixed;
   top: 20px;
-  right: 20px;
+  right: 400px; /* 👈 prima prova */
   z-index: 100;
 }
 
@@ -1013,5 +1013,310 @@ body.dark .fab.secondary {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+/* HELP BUTTON */
+.help-btn {
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(219,234,254,0.82) 100%);
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.72),
+    0 8px 18px rgba(59,130,246,0.08);
+}
+
+.help-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* HELP MODAL */
+.help-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+}
+
+.help-modal.open {
+  display: block;
+}
+
+.help-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.help-dialog {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.help-card {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(82vh, 900px);
+  overflow: auto;
+  padding: 26px 22px 22px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(244,247,255,0.94) 100%);
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow:
+    0 30px 70px rgba(15,23,42,0.24),
+    0 10px 20px rgba(124,58,237,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.help-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgba(124,58,237,0.08) 0%, transparent 28%),
+    radial-gradient(circle at top right, rgba(34,211,238,0.08) 0%, transparent 26%);
+}
+
+.help-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #4f46e5;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  box-shadow:
+    0 10px 22px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.help-close-btn:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 14px 24px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.help-eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(23, 32, 51, 0.52);
+}
+
+.help-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 18px;
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+.help-section {
+  position: relative;
+  z-index: 1;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.58);
+  border: 1px solid rgba(15,23,42,0.05);
+  box-shadow: 0 8px 18px rgba(15,23,42,0.04);
+}
+
+.help-section + .help-section {
+  margin-top: 12px;
+}
+
+.help-section h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.help-section p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.55;
+}
+
+body.dark .help-btn {
+  color: #dbeafe;
+  background: linear-gradient(180deg, rgba(40,56,92,0.92) 0%, rgba(28,40,68,0.94) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+body.dark .help-backdrop {
+  background: rgba(2, 6, 23, 0.62);
+}
+
+body.dark .help-card {
+  background: linear-gradient(180deg, rgba(24,34,58,0.96) 0%, rgba(17,24,39,0.96) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 30px 70px rgba(0,0,0,0.42),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+body.dark .help-eyebrow {
+  color: rgba(226, 232, 240, 0.62);
+}
+
+body.dark .help-card h3 {
+  color: #f8fbff;
+}
+
+body.dark .help-section {
+  background: rgba(38,50,78,0.62);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+body.dark .help-section h4 {
+  color: #eef2ff;
+}
+
+body.dark .help-section p {
+  color: #b6c2d9;
+}
+
+body.dark .help-close-btn {
+  color: #c7d2fe;
+  background: rgba(34, 46, 74, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.help-close-btn {
+  opacity: 0.8;
+}
+
+.help-close-btn:hover {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .help-btn {
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+
+  .help-dialog {
+    padding: 14px;
+  }
+
+  .help-card {
+  position: relative;
+}
+
+  .help-card h3 {
+    font-size: 1.45rem;
+  }
+
+  .help-section {
+    padding: 13px 14px;
+  }
+}
+.help-modal {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease;
+}
+
+.help-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.help-backdrop {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.help-modal.open .help-backdrop {
+  opacity: 1;
+}
+
+.help-dialog {
+  transform: scale(0.96) translateY(10px);
+  opacity: 0;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.22s ease;
+}
+
+.help-modal.open .help-dialog {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.help-card {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.32) transparent;
+}
+
+.help-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.help-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.help-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(59,130,246,0.42) 0%, rgba(124,58,237,0.42) 100%);
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .help-btn {
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    font-size: 0;
+    position: relative;
+  }
+
+  .help-btn::before {
+    content: "?";
+    font-size: 1rem;
+    font-weight: 900;
   }
 }

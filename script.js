@@ -777,7 +777,39 @@ if (themeToggle) {
 if (themeToggleHome) {
   themeToggleHome.addEventListener("click", toggleTheme);
 }
+const helpBtn = document.getElementById("help-btn");
+const helpModal = document.getElementById("help-modal");
+const helpBackdrop = document.getElementById("help-backdrop");
+const helpCloseBtn = document.getElementById("help-close-btn");
 
+function openHelpModal() {
+  if (!helpModal) return;
+  helpModal.classList.add("open");
+}
+
+function closeHelpModal() {
+  if (!helpModal) return;
+  helpModal.classList.remove("open");
+}
+
+if (helpBtn) {
+  helpBtn.addEventListener("click", openHelpModal);
+}
+
+if (helpCloseBtn) {
+  helpCloseBtn.addEventListener("click", closeHelpModal);
+}
+
+if (helpBackdrop) {
+  helpBackdrop.addEventListener("click", closeHelpModal);
+}
+
+// chiusura con ESC (super utile UX)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeHelpModal();
+  }
+});
 
 // Stato iniziale
 closeMenu();
