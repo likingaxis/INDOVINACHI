@@ -612,8 +612,9 @@ function renderBoard() {
     });
 
     boardGrid.appendChild(addCardElement);
+    
   }
-
+  syncResponsiveBoardSize();
   renderValidation();
   syncEditorActions();
 }
@@ -810,9 +811,67 @@ document.addEventListener("keydown", (e) => {
     closeHelpModal();
   }
 });
+window.addEventListener("resize", () => {
+  syncResponsiveBoardSize();
+});
+function syncResponsiveBoardSize() {
+  const root = document.documentElement;
+  const totalCards = board.cards.length;
+
+  if (!boardGrid || totalCards === 0) {
+    root.style.setProperty("--board-card-min", "140px");
+    root.style.setProperty("--board-card-gap", "14px");
+    return;
+  }
+
+  const viewportWidth = window.innerWidth;
+
+  if (viewportWidth <= 640) {
+    if (totalCards <= 4) {
+      root.style.setProperty("--board-card-min", "150px");
+      root.style.setProperty("--board-card-gap", "14px");
+    } else if (totalCards <= 8) {
+      root.style.setProperty("--board-card-min", "120px");
+      root.style.setProperty("--board-card-gap", "12px");
+    } else if (totalCards <= 16) {
+      root.style.setProperty("--board-card-min", "96px");
+      root.style.setProperty("--board-card-gap", "10px");
+    } else {
+      root.style.setProperty("--board-card-min", "72px");
+      root.style.setProperty("--board-card-gap", "8px");
+    }
+  } else if (viewportWidth <= 1024) {
+    if (totalCards <= 8) {
+      root.style.setProperty("--board-card-min", "150px");
+      root.style.setProperty("--board-card-gap", "14px");
+    } else if (totalCards <= 16) {
+      root.style.setProperty("--board-card-min", "120px");
+      root.style.setProperty("--board-card-gap", "12px");
+    } else {
+      root.style.setProperty("--board-card-min", "96px");
+      root.style.setProperty("--board-card-gap", "10px");
+    }
+  } else {
+    if (totalCards <= 12) {
+      root.style.setProperty("--board-card-min", "170px");
+      root.style.setProperty("--board-card-gap", "16px");
+    } else if (totalCards <= 24) {
+      root.style.setProperty("--board-card-min", "130px");
+      root.style.setProperty("--board-card-gap", "12px");
+    } else {
+      root.style.setProperty("--board-card-min", "105px");
+      root.style.setProperty("--board-card-gap", "10px");
+    }
+  }
+}
+
+window.addEventListener("resize", () => {
+  syncResponsiveBoardSize();
+});
 
 // Stato iniziale
 closeMenu();
 syncEditorActions();
 renderBoard();
+syncResponsiveBoardSize();
 loadTheme();
